@@ -1,9 +1,10 @@
 {
 	"id": "list-splitter",
-	"name": "List Splitter",
+	"name": "Canvas List Splitter",
 	"version": "1.0.0",
 	"minAppVersion": "1.1.0",
 	"description": "Split a list in a Canvas card into separate cards",
-	"author": "",
-	"isDesktopOnly": true
+	"author": "Mindaugas Krupavičius",
+	"isDesktopOnly": true,
+	"repo": "Mindaugas3/list-splitter"
 }
