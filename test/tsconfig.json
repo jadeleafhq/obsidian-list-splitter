@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"baseUrl": "..",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"target": "ES2022",
+		"allowJs": true,
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"allowSyntheticDefaultImports": true,
+		"noUncheckedIndexedAccess": true,
+		"paths": {
+			"obsidian": ["test/obsidian-stub.ts"]
+		}
+	},
+	"include": ["./**/*.ts", "../src/**/*.ts"]
+}

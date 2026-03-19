@@ -5,7 +5,7 @@ import ListSplitterPlugin from '../main';
 
 const LIST_ITEM_RE = /^\s*(?:[-*•]|\d+[.)]) +(.+)$/;
 
-function parseListItems(text: string): string[] {
+export function parseListItems(text: string): string[] {
 	return text
 		.split('\n')
 		.map(line => {
@@ -18,7 +18,7 @@ function parseListItems(text: string): string[] {
 export function splitListCommand(plugin: ListSplitterPlugin): void {
 	const canvas = getCanvas(plugin);
 	if (!canvas) {
-		new Notice('Open a Canvas file first');
+		new Notice('Open a canvas file first');
 		return;
 	}
 

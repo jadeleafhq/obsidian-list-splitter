@@ -2,10 +2,14 @@ import { Notice, Plugin } from 'obsidian';
 import { CanvasNode, estimateCardHeight } from '../types';
 import { getCanvas } from '../canvasUtils';
 
+export function sortTopToBottom(a: CanvasNode, b: CanvasNode): number {
+	return a.y !== b.y ? a.y - b.y : a.x - b.x;
+}
+
 export function mergeCardsCommand(plugin: Plugin): void {
 	const canvas = getCanvas(plugin);
 	if (!canvas) {
-		new Notice('Open a Canvas file first');
+		new Notice('Open a canvas file first.');
 		return;
 	}
 
@@ -14,7 +18,7 @@ export function mergeCardsCommand(plugin: Plugin): void {
 		return;
 	}
 
-	const nodes = Array.from(canvas.selection) as CanvasNode[];
+	const nodes = Array.from(canvas.selection);
 	const textNodes = nodes.filter(n => n.text !== undefined && n.text !== null);
 
 	if (textNodes.length < 2) {
@@ -22,8 +26,7 @@ export function mergeCardsCommand(plugin: Plugin): void {
 		return;
 	}
 
-	// Sort top-to-bottom, then left-to-right
-	textNodes.sort((a, b) => a.y !== b.y ? a.y - b.y : a.x - b.x);
+	textNodes.sort(sortTopToBottom);
 
 	const anchor = textNodes[0]!;
 	const mergedText = textNodes.map(n => `- ${n.text.trim()}`).join('\n');
